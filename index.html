@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rushil Verma</title>
+<meta name="description" content="Rushil Verma, Senior Software Engineer at Qualcomm. OpenCL GPU kernels and neural-network inference on mobile and embedded GPUs.">
+<meta property="og:title" content="Rushil Verma, GPU and AI inference engineer">
+<meta property="og:description" content="OpenCL kernels, on-device inference and LLM applications.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0605">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top">Rushil Verma</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="name">
+  <canvas id="ring" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1 id="name">Rushil Verma</h1>
+    <p class="role">Senior Software Engineer at <b>Qualcomm</b></p>
+    <p class="tag">
+      <span class="sr">I make neural networks run faster on small GPUs.</span>
+      <span aria-hidden="true">I make neural networks run <span id="word">faster</span></span>
+    </p>
+    <p class="lead">I write and optimize OpenCL GPU kernels for inference on mobile and embedded devices, and track down the accuracy bugs that show up there.</p>
+    <p class="actions">
+      <a class="btn main" href="https://redemption-game.pages.dev/Rushil_Verma_MLGPU.pdf">Résumé (PDF)</a>
+      <a class="btn" href="https://github.com/RushilVerma">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/rushil-verma-368400174">LinkedIn</a>
+    </p>
+  </div>
+  <p class="cap"><span id="range">Drawn one work-item per cell</span> <button id="replay" type="button">Run again</button></p>
+
+  <ul class="focus">
+    <li><h2>GPU kernels</h2><p>OpenCL and CUDA, subgroups, images and buffers</p></li>
+    <li><h2>Inference</h2><p>ONNX Runtime, TFLite delegates, TVM</p></li>
+    <li><h2>Accuracy</h2><p>Layer-wise checks, FP16 limits, race conditions</p></li>
+    <li><h2>On-device vision</h2><p>CNNs, ViTs, quantization, OpenCV</p></li>
+    <li><h2>LLM applications</h2><p>Retrieval, agents, gateways, local models</p></li>
+  </ul>
+</section>
+
+<section class="band nums" aria-label="Selected results">
+  <dl>
+    <div><dt>failing layers in one CNN, after fixing three GPU bugs</dt><dd>180 <span aria-label="to">→</span> 0</dd></div>
+    <div><dt>faster 1x1 convolution than a vendor reference library</dt><dd>10–20%</dd></div>
+    <div><dt>lower latency for Samsung oven food recognition</dt><dd>25%</dd></div>
+    <div><dt>lower camera power in a QR kiosk system</dt><dd>40%</dd></div>
+  </dl>
+</section>
+
+<section class="band" id="work" aria-labelledby="h-work">
+  <h2 class="title" id="h-work">Work</h2>
+
+  <article class="job">
+    <header>
+      <h3>Qualcomm</h3>
+      <p>Senior Software Engineer</p>
+      <p class="dim">February 2026 to present<br>Hyderabad</p>
+    </header>
+    <div class="tasks">
+      <section>
+        <h4>GPU inference backend for mobile and embedded GPUs</h4>
+        <p>I develop the OpenCL backend of a production on-device AI inference SDK in C++, for Android and embedded Linux.</p>
+        <ul>
+          <li>Enabled new neural-network operators in FP32, FP16 and INT, with GoogleTest suites that run on the device.</li>
+          <li>Tuned subgroup concurrency in 1x1 convolution kernels: <b>10–20% faster</b> than a vendor reference library, with deterministic output.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Accuracy and performance on an entry-level mobile GPU</h4>
+        <ul>
+          <li>Found the root cause of <b>three independent correctness bugs</b>, including an on-chip slot race condition and a work-group sizing error, by checking each layer against ONNX Runtime.</li>
+          <li>Took a CNN from <b>about 180 failing layers to 0</b> with fast kernels on, about 12% faster than the accurate fallback.</li>
+          <li>Choosing kernels per shape from measured data added another 3.7%, confirmed by A/B tests on the same binary.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Inference debugging and tools</h4>
+        <ul>
+          <li>Diagnosed TensorFlow Lite GPU delegate failures and FP16 accumulation limits, and fixed a scatter operator that returned all zeros.</li>
+          <li>Built Python tools for kernel-stack diffs, per-layer timing and accuracy checks, and benchmarked against TVM.</li>
+        </ul>
+      </section>
+    </div>
+  </article>
+
+  <article class="job">
+    <header>
+      <h3>Samsung R&amp;D Institute Delhi</h3>
+      <p>Software Development Engineer</p>
+      <p class="dim">July 2022 to January 2026<br>Noida</p>
+    </header>
+    <div class="tasks">
+      <section>
+        <h4>Food recognition for the Samsung smart oven</h4>
+        <ul>
+          <li>Built Tizen services that run the machine-learning pipelines behind the oven's interface.</li>
+          <li>Implemented food recognition, burn detection, cooking stage and custom classification models.</li>
+          <li>Researched ConvNets and ViTs and applied quantization, improving accuracy and cutting inference latency by <b>25%</b>.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>AI assistant for interactive whiteboards</h4>
+        <p>Part of the Samsung Interactive Display that won Best of Show at ISE 2025.</p>
+        <ul>
+          <li>Designed a multimodal assistant for Android that searches by text, image and video.</li>
+          <li>Built its LangChain and LangGraph pipeline on Vertex AI, with intent classification, OCR parsing and query expansion.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>QR and kiosk vision system</h4>
+        <ul>
+          <li>Engineered a QR detection engine in C++ and C# with OpenCV and ZXing.</li>
+          <li>Optimized camera drivers for <b>40% lower power</b> and faster capture, and built a Boost WebSocket server.</li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</section>
+
+<section class="band deep" id="projects" aria-labelledby="h-proj">
+  <h2 class="title" id="h-proj">Projects</h2>
+  <p class="sub">Independent work, with no proprietary code. Each one links to its source.</p>
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="14" height="14" rx="2" fill="#4a1a0d"/></pattern>
+  </defs></svg>
+  <ul class="cards">
+    <li class="wide"><a href="https://github.com/RushilVerma/cuda-gpu-programming-lab">
+      <svg viewBox="0 0 320 150" aria-hidden="true"><rect x="32" y="16" width="112" height="112" fill="url(#g)"/><rect x="64" y="48" width="48" height="48" rx="3" fill="#ff7a1a" opacity=".55"/><rect x="64" y="48" width="48" height="48" rx="3" class="s"/><path d="M112 48 224 64M112 96l112-16" class="t"/><rect x="208" y="32" width="80" height="80" fill="url(#g)"/><rect x="225" y="65" width="14" height="14" rx="2" fill="#ffd27a"/></svg>
+      <h3>CUDA GPU Programming Lab</h3>
+      <p>CUDA kernels written from scratch and checked against the CPU. They also replace layers inside ResNet50 and Inception v3 through a custom ONNX Runtime operator, and the outputs still match.</p>
+      <p class="tech">CUDA, C++, ONNX Runtime</p></a></li>
+    <li class="wide"><a href="https://github.com/RushilVerma/rag-hybrid-search">
+      <svg viewBox="0 0 320 150" aria-hidden="true"><rect x="36" y="18" width="88" height="114" rx="5" class="f"/><path d="M50 38h60M50 54h48M50 102h60M50 118h36" class="l"/><rect x="46" y="66" width="68" height="24" rx="3" fill="#ff7a1a"/><path d="M114 78h66" class="t"/><rect x="180" y="42" width="106" height="66" rx="8" class="f"/><path d="M196 62h74M196 78h40" class="l"/><circle cx="286" cy="108" r="15" fill="#ffd27a"/><path d="m279 108 5 5 9-10" fill="none" stroke="#1d0a06" stroke-width="3"/></svg>
+      <h3>RAG with verified citations</h3>
+      <p>Answers questions over documents with keyword and vector search. Every quote is checked against the retrieved text, and if none passes, it gives no answer.</p>
+      <p class="tech">Python, Qdrant, BM25, Ollama</p></a></li>
+    <li><a href="https://github.com/RushilVerma/llm-gateway">
+      <svg viewBox="0 0 320 150" aria-hidden="true"><path d="M50 75h84M176 75l84-45M176 75l84 45" class="t"/><path d="M176 75h84" class="s"/><rect x="26" y="59" width="32" height="32" rx="6" class="f"/><rect x="128" y="45" width="60" height="60" rx="10" fill="#ff7a1a"/><circle cx="272" cy="28" r="15" class="f"/><path d="m266 22 12 12m0-12-12 12" class="l"/><circle cx="272" cy="75" r="15" fill="#ffd27a"/><circle cx="272" cy="122" r="15" class="f"/></svg>
+      <h3>LLM Gateway</h3>
+      <p>One OpenAI-compatible endpoint with provider failover, rate limits, team budgets, streaming and Prometheus metrics.</p>
+      <p class="tech">FastAPI, Redis, Prometheus</p></a></li>
+    <li><a href="https://github.com/RushilVerma/agent-orchestrator">
+      <svg viewBox="0 0 320 150" aria-hidden="true"><path d="M160 42 84 98M160 42l76 56" class="t"/><circle cx="160" cy="36" r="20" fill="#ff7a1a"/><circle cx="80" cy="106" r="17" class="f"/><circle cx="240" cy="106" r="17" class="f"/><path d="M257 106h20" class="t"/><path d="M284 92v28M294 92v28" stroke="#ffd27a" stroke-width="6" stroke-linecap="round"/></svg>
+      <h3>Agent orchestration</h3>
+      <p>A customer support desk where a supervisor delegates to workers with their own tools. Refunds pause until a person approves.</p>
+      <p class="tech">LangGraph, Celery, ChromaDB</p></a></li>
+    <li><a href="https://github.com/RushilVerma/schedule-assistant">
+      <svg viewBox="0 0 320 150" aria-hidden="true"><path d="M40 20v110" class="t"/><rect x="56" y="18" width="150" height="24" rx="4" class="f"/><rect x="56" y="50" width="96" height="24" rx="4" class="f" stroke-dasharray="4 4"/><path d="M160 62h64q14 0 14 14v14" class="t"/><rect x="136" y="98" width="140" height="28" rx="4" fill="#ff7a1a"/><circle cx="40" cy="62" r="7" fill="#ffd27a"/></svg>
+      <h3>DayFlow AI</h3>
+      <p>A scheduling assistant that runs on your own machine with a local LLM and replans the day when things slip. In progress.</p>
+      <p class="tech">FastAPI, React, Ollama</p></a></li>
+    <li><a href="https://github.com/RushilVerma/Gesture-Speech">
+      <svg viewBox="0 0 320 150" aria-hidden="true"><path d="M84 132q-24-22-34-46-3-9 5-11 6-1 10 7l9 14V38q0-8 7-8t7 8v34V28q0-8 7-8t7 8v44-36q0-8 7-8t7 8v40-26q0-7 6-7t6 7v46q0 24-14 36z" fill="#ff7a1a"/><path d="M162 76h22" class="t"/><path d="M206 62v28M224 46v60M242 30v92M260 50v52M278 64v24" stroke="#ffd27a" stroke-width="7" stroke-linecap="round"/></svg>
+      <h3>Gesture-Speech</h3>
+      <p>Two-way Indian Sign Language translation. It speaks alphabet signs from a webcam, and shows spoken words as signs.</p>
+      <p class="tech">TensorFlow, OpenCV, Python</p></a></li>
+    <li><a href="https://github.com/RushilVerma/RemoteScreenX">
+      <svg viewBox="0 0 320 150" aria-hidden="true"><rect x="34" y="24" width="140" height="88" rx="6" class="f"/><path d="M104 112v18M78 130h52" class="l"/><path d="M82 48v36l10-9 7 15 7-3-7-15h13z" fill="#ff7a1a"/><path d="M184 58h36M220 80h-36" class="t"/><rect x="230" y="24" width="54" height="106" rx="9" class="f"/><path d="M248 58v24l7-6 5 10 5-2-5-10h9z" fill="#ffd27a"/></svg>
+      <h3>RemoteScreenX</h3>
+      <p>View a PC's screen from a phone and control its mouse. Frames and commands travel over WebSockets.</p>
+      <p class="tech">Node.js, React Native</p></a></li>
+    <li><a href="https://github.com/RushilVerma/GPSBeacon">
+      <svg viewBox="0 0 320 150" aria-hidden="true"><path d="M82 112 232 62" class="t" stroke-dasharray="7 6"/><ellipse cx="82" cy="114" rx="22" ry="7" class="f"/><ellipse cx="232" cy="64" rx="22" ry="7" class="f"/><path d="M82 112q-24-28-24-46a24 24 0 0 1 48 0q0 18-24 46z" fill="#ff7a1a"/><circle cx="82" cy="66" r="9" fill="#1d0a06"/><path d="M232 62q-18-20-18-34a18 18 0 0 1 36 0q0 14-18 34z" fill="#ffd27a"/><circle cx="232" cy="28" r="7" fill="#1d0a06"/></svg>
+      <h3>GPSBeacon</h3>
+      <p>Saves GPS locations and works out the distance, bearing and altitude difference between them.</p>
+      <p class="tech">Kotlin, Jetpack Compose</p></a></li>
+    <li><a href="https://github.com/RushilVerma/redemption-game">
+      <svg viewBox="0 0 320 150" aria-hidden="true"><path d="M160 14 292 74 160 136 28 74z" class="f"/><path d="M94 44 226 104M226 44 94 104" class="l" opacity=".5"/><path d="m160 50 44 20-44 21-44-21z" fill="#ff7a1a"/><path d="M116 70v14l44 21V91z" fill="#b8330c"/><path d="M204 70v14l-44 21V91z" fill="#7a220c"/><path d="m148 44 22 10v18l-22-10z" fill="#ffd27a"/></svg>
+      <h3>Bugs &amp; Brews</h3>
+      <p>My résumé as a browser game: press Space and walk through a 3D startup office, drawn with WebGPU.</p>
+      <p class="tech">TypeScript, PlayCanvas</p></a></li>
+  </ul>
+</section>
+
+<section class="band" id="skills" aria-labelledby="h-skills">
+  <h2 class="title" id="h-skills">Skills</h2>
+  <dl class="skills">
+    <div><dt>GPU and inference</dt><dd>OpenCL kernel optimization (vectorization, subgroups, image and buffer), CUDA, ONNX Runtime, TFLite delegates, TVM</dd></div>
+    <div><dt>Programming</dt><dd>C, C++, Python, OpenCL C, JavaScript, Kotlin</dd></div>
+    <div><dt>AI and ML</dt><dd>Generative AI, LLMs, NLP, computer vision, quantization, TensorFlow, PyTorch, ONNX</dd></div>
+    <div><dt>Tools and cloud</dt><dd>Linux, Android, CMake, GoogleTest, Git, Docker, GCP, AWS EC2, React, Node.js</dd></div>
+  </dl>
+</section>
+
+<section class="band split" id="education">
+  <div>
+    <h2 class="title">Education</h2>
+    <h3>Maulana Azad National Institute of Technology, Bhopal</h3>
+    <p>B.Tech in Electronics and Communication Engineering</p>
+    <p class="dim">2018 to 2022, GPA 8.24 / 10</p>
+  </div>
+  <div>
+    <h2 class="title">Awards</h2>
+    <ul class="awards">
+      <li><b>Best of Show, ISE 2025</b> for the Samsung Interactive Display powered by AI Assistant</li>
+      <li><b>Samsung paper nominations</b> for Gesture-Speech Translator (2023) and Log Pattern Anomaly Detection (2025)</li>
+      <li><b>Samsung Software Competency Test</b>, Advanced and Professional levels</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="band ember" id="contact">
+  <h2>Get in touch</h2>
+  <p><a class="mail" href="mailto:rushilverma07@gmail.com">rushilverma07@gmail.com</a></p>
+  <p class="links"><a href="https://linkedin.com/in/rushil-verma-368400174">LinkedIn</a> <a href="https://github.com/RushilVerma">GitHub</a> <a href="https://redemption-game.pages.dev/Rushil_Verma_MLGPU.pdf">Résumé (PDF)</a> <span>Hyderabad, India</span></p>
+</footer>
+</body>
+</html>
